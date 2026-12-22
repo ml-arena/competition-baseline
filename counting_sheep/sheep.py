@@ -260,8 +260,8 @@ def checked(reply):
     return answer
 
 
-def play(blue, orange, seed=None, watch=None):
-    """One match between two agents, clocks included. `watch(meadow)`, if given, is called at the start and after every
+def play(orange, blue, seed=None, watch=None):
+    """One match between two agents, clocks included; `orange` is on the left of the video. `watch(meadow)`, if given, is called at the start and after every
     decision. `clock` is what is left to each team: the platform's clock also counts the trip to your agent, about 1 ms a call.
     `longest_call`, in seconds: the platform also has a limit for one call, `play` does not."""
     m, clock, longest, decisions = Meadow(1, seed), [CLOCK, CLOCK], [0.0, 0.0], 0
@@ -269,7 +269,7 @@ def play(blue, orange, seed=None, watch=None):
         watch(m)
     while m.winner[0] < 0:
         want = np.zeros((2, 1, 3, 2))
-        for team, agent in enumerate((blue, orange)):
+        for team, agent in enumerate((orange, blue)):
             if clock[team] > 0:
                 start = time.perf_counter()
                 reply = agent.act(m.obs(team) | {"clock": clock[team]})
@@ -281,6 +281,6 @@ def play(blue, orange, seed=None, watch=None):
         decisions += 1
         if watch:
             watch(m)
-    return {"winner": ("blue", "orange")[m.winner[0]], "blue": int(m.score[0, 0]), "orange": int(m.score[0, 1]),
+    return {"winner": ("orange", "blue")[m.winner[0]], "orange": int(m.score[0, 0]), "blue": int(m.score[0, 1]),
             "seconds": round(decisions * DT, 1), "clock": [round(max(c, 0.0), 1) for c in clock],
             "longest_call": [round(s, 3) for s in longest]}
