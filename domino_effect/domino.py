@@ -331,7 +331,7 @@ def _draw(rng, n, spirals, holes, apart):
         free = np.flatnonzero((lines[:, 2] >= 4) & ~np.isin(lines[:, :2], starts).any(1))
         if len(free) < holes:
             continue
-        spiral = degree[lines[free, 1]] == 1                     # every spiral has a hole: it can always be closed
+        spiral = degree[lines[free, 1]] == 1                     # a spiral has a hole, so it can be closed, unless it hangs from a start
         chosen = np.sort(np.concatenate([free[spiral], rng.permutation(free[~spiral])[:holes - spiral.sum()]]))
         place = np.where(degree[lines[chosen, 1]] == 1, 2, lines[chosen, 2] // 2)
         web = {"lines": lines, "holes": np.stack([chosen, place], 1).astype(np.int32), "starts": np.array(starts, np.int32),
