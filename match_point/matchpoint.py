@@ -190,10 +190,14 @@ class Match:
 
 
 def play(left, right, seed=None, film=False):
-    """A match between two agents, without the platform's clock."""
+    """A match between two agents, without the platform's clock. An answer that loses the match there is an error here."""
     match = Match(seed, film)
     while not match.over:
-        match.tick([left.act(match.see(0)), right.act(match.see(1))])
+        orders = [left.act(match.see(0)), right.act(match.see(1))]
+        for order in orders:
+            if not isinstance(order, (list, tuple, np.ndarray)) or np.shape(order) != (4,) or not all(map(math.isfinite, order)):
+                raise ValueError(f"act must return four finite numbers [feet, reach, height, angle], not {order!r}")
+        match.tick(orders)
     return match
 
 

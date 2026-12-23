@@ -16,7 +16,7 @@ class Agent:
             self.guard, self.thrust = random.uniform(0, 40), [1, 14, 27, -10]
 
         # Where the rival's hand and the tip of its match are now, if they went on as
-        # I saw them: how far from me, how high.
+        # I saw them (the angle as it was): how far from me, how high.
         reach = see["r_reach"] + see["r_v_reach"] * LATE
         height = see["r_height"] + see["r_v_height"] * LATE
         angle = math.radians(see["r_angle"])
